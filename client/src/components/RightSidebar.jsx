@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 
 import { ChatContext } from "../../context/ChatContext";
 import { AuthContext } from "../../context/AuthContext";
-import assets from "../assets/assets";
+import assets from "../assets/assets.js";
 const RightSidebar = () => {
   const { selectedUser, messages } = useContext(ChatContext);
   const { logout, onlineUsers } = useContext(AuthContext);
