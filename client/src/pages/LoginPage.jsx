@@ -1,6 +1,7 @@
 import React, { useContext, useState } from "react";
 import assets from "../assets/assets.js";
 import { AuthContext } from "../../context/AuthContext";
+import { Eye, EyeOff } from "lucide-react"; // 👁 Import icons
 
 const LoginPage = () => {
   const [currState, setCurrState] = useState("Sign up");
@@ -9,7 +10,9 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
   const [bio, setBio] = useState("");
   const [isDataSubmitted, setIsDataSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false); // 🔹 new loading state
+  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false); // 👁 Toggle password visibility
+
   const { login } = useContext(AuthContext);
 
   const onSubmitHandler = async (e) => {
@@ -20,7 +23,7 @@ const LoginPage = () => {
       return;
     }
 
-    setLoading(true); // start loading
+    setLoading(true);
     try {
       await login(currState === "Sign up" ? "signup" : "login", {
         fullName,
@@ -29,7 +32,7 @@ const LoginPage = () => {
         bio,
       });
     } finally {
-      setLoading(false); // stop loading
+      setLoading(false);
     }
   };
 
@@ -80,15 +83,30 @@ const LoginPage = () => {
               className="p-2 border border-gray-500 rounded-md focus:outline-none focus:ring-2
               focus:ring-indigo-500"
             />
-            <input
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
-              type="password"
-              placeholder="Password"
-              required
-              className="p-2 border border-gray-500 rounded-md focus:outline-none focus:ring-2
-              focus:ring-indigo-500"
-            />
+
+            {/* 👁 Password input with seamless eye icon */}
+            <div className="relative flex items-center">
+              <input
+                onChange={(e) => setPassword(e.target.value)}
+                value={password}
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                required
+                className="p-2 border border-gray-500 rounded-md focus:outline-none focus:ring-2
+                focus:ring-indigo-500 w-full pr-10 bg-transparent"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className={`absolute right-3 focus:outline-none transition-colors ${
+                  showPassword
+                    ? "text-violet-400 hover:text-violet-300"
+                    : "text-gray-400 hover:text-gray-200"
+                }`}
+              >
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
           </>
         )}
 
