@@ -37,7 +37,13 @@ io.on("connection", (socket) => {
 
 //Middleware setup
 app.use(express.json({ limit: "4mb" }));
-app.use(cors());
+app.use(
+  cors({
+    origin: ["https://takify-mern-chatapp.onrender.com"], // your frontend domain
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
 
 //Routes setup
 app.use("/api/status", (req, res) => res.send("Server is live"));
