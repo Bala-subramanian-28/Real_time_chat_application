@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import assets from "../assets/assets.js";
 import { AuthContext } from "../../context/AuthContext";
@@ -9,7 +9,9 @@ const Sidebar = () => {
     useContext(ChatContext);
   const { logout, onlineUsers } = useContext(AuthContext);
   const [input, setInput] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const navigate = useNavigate();
+  const dropdownRef = useRef();
 
   const filteredUsers = input
     ? users.filter((user) =>
@@ -20,6 +22,19 @@ const Sidebar = () => {
   useEffect(() => {
     getUsers();
   }, [onlineUsers, getUsers]);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <div
@@ -32,50 +47,40 @@ const Sidebar = () => {
         <div className="flex justify-between items-center relative">
           <img src={assets.logo} alt="logo" className="max-w-40" />
 
-          {/* Dropdown wrapper */}
-          <div className="relative">
+          {/* Menu dropdown */}
+          <div className="relative" ref={dropdownRef}>
             <img
               src={assets.menu_icon}
               alt="Menu"
               className="max-h-5 cursor-pointer"
-              onClick={(e) => {
-                e.stopPropagation();
-                const dropdown = document.getElementById("dropdown-menu");
-                dropdown.classList.toggle("hidden");
-              }}
+              onClick={() => setIsDropdownOpen((prev) => !prev)}
             />
 
-            {/* Dropdown Menu */}
-            <div
-              id="dropdown-menu"
-              className="hidden absolute top-full right-0 mt-2 w-32 p-4 rounded-md bg-[#282142] border border-gray-600 text-gray-100 shadow-xl"
-            >
-              <button
-                onClick={() => {
-                  navigate("/profile");
-                  document
-                    .getElementById("dropdown-menu")
-                    .classList.add("hidden");
-                }}
-                className="cursor-pointer text-sm bg-transparent border-none p-0 hover:underline"
-              >
-                Edit Profile
-              </button>
+            {isDropdownOpen && (
+              <div className="absolute top-full right-0 mt-2 w-32 p-4 rounded-md bg-[#282142] border border-gray-600 text-gray-100 shadow-xl z-50">
+                <button
+                  onClick={() => {
+                    navigate("/profile");
+                    setIsDropdownOpen(false);
+                  }}
+                  className="cursor-pointer text-sm bg-transparent border-none p-0 hover:underline"
+                >
+                  Edit Profile
+                </button>
 
-              <hr className="my-2 border-t border-gray-500" />
+                <hr className="my-2 border-t border-gray-500" />
 
-              <p
-                onClick={() => {
-                  logout();
-                  document
-                    .getElementById("dropdown-menu")
-                    .classList.add("hidden");
-                }}
-                className="cursor-pointer text-sm hover:underline"
-              >
-                Logout
-              </p>
-            </div>
+                <p
+                  onClick={() => {
+                    logout();
+                    setIsDropdownOpen(false);
+                  }}
+                  className="cursor-pointer text-sm hover:underline"
+                >
+                  Logout
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
