@@ -19,7 +19,7 @@ const Sidebar = () => {
   }, [onlineUsers, getUsers]);
   return (
     <div
-      className={`bg-[#8185B2]/10 h-full p-5 rounded-r-xl overflow-y-auto text-white ${
+      className={`relative z-0 bg-[#8185B2]/10 h-full p-5 rounded-r-xl overflow-y-auto text-white ${
         selectedUser ? "max-md:hidden" : ""
       }`}
     >
@@ -33,8 +33,9 @@ const Sidebar = () => {
               className="max-h-5 cursor-pointer"
             />
             <div
-              className="absolute top-full right-0 z-[9999] w-32 p-5 rounded-md
-  bg-[#282142] border border-gray-600 text-gray-100 shadow-xl hidden group-hover:block"
+              className="absolute top-full right-0 mt-2 z-[99999] w-32 p-5 rounded-md
+  bg-[#282142] border border-gray-600 text-gray-100 shadow-xl group-hover:block"
+              style={{ position: "absolute", isolation: "isolate" }}
             >
               <button
                 onClick={() => navigate("/profile")}
