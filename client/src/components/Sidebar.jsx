@@ -28,27 +28,35 @@ const Sidebar = () => {
       }`}
     >
       {/* Header */}
-      <div className="pb-5 relative z-10">
-        <div className="flex justify-between items-center">
+      <div className="pb-5">
+        <div className="flex justify-between items-center relative">
           <img src={assets.logo} alt="logo" className="max-w-40" />
 
-          {/* Dropdown Menu */}
-          <div className="relative py-2 group">
+          {/* Dropdown wrapper */}
+          <div className="relative">
             <img
               src={assets.menu_icon}
               alt="Menu"
               className="max-h-5 cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation();
+                const dropdown = document.getElementById("dropdown-menu");
+                dropdown.classList.toggle("hidden");
+              }}
             />
 
-            {/* Hover dropdown */}
+            {/* Dropdown Menu */}
             <div
-              className="absolute top-full right-0 mt-2 z-[9999] w-32 p-4 rounded-md
-              bg-[#282142] border border-gray-600 text-gray-100 shadow-xl
-              hidden group-hover:block"
-              style={{ isolation: "isolate" }}
+              id="dropdown-menu"
+              className="hidden absolute top-full right-0 mt-2 w-32 p-4 rounded-md bg-[#282142] border border-gray-600 text-gray-100 shadow-xl"
             >
               <button
-                onClick={() => navigate("/profile")}
+                onClick={() => {
+                  navigate("/profile");
+                  document
+                    .getElementById("dropdown-menu")
+                    .classList.add("hidden");
+                }}
                 className="cursor-pointer text-sm bg-transparent border-none p-0 hover:underline"
               >
                 Edit Profile
@@ -57,7 +65,12 @@ const Sidebar = () => {
               <hr className="my-2 border-t border-gray-500" />
 
               <p
-                onClick={() => logout()}
+                onClick={() => {
+                  logout();
+                  document
+                    .getElementById("dropdown-menu")
+                    .classList.add("hidden");
+                }}
                 className="cursor-pointer text-sm hover:underline"
               >
                 Logout
@@ -79,7 +92,7 @@ const Sidebar = () => {
       </div>
 
       {/* User List */}
-      <div className="flex flex-col relative z-0">
+      <div className="flex flex-col">
         {filteredUsers.map((user, index) => (
           <div
             onClick={() => setSelectedUser(user)}
