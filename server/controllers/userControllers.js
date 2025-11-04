@@ -25,9 +25,11 @@ export const signup = async (req, res) => {
       bio,
     });
     const token = generateToken(newUser._id);
+    const userToSend = newUser.toObject();
+    delete userToSend.password;
     res.json({
       success: true,
-      userData: newUser,
+      userData: userToSend,
       token,
       message: "Account created Successfully",
     });
