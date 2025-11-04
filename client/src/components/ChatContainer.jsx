@@ -105,7 +105,7 @@ const ChatContainer = () => {
                     : selectedUser?.profilePic || assets.avatar_icon
                 }
                 alt=""
-                className="w-7 rounded-full"
+                className="w-8 h-8 rounded-full object-cover border border-gray-600"
               />
               <p className="text-gray-500">
                 {formatMessageTime(msg.createdAt)}
